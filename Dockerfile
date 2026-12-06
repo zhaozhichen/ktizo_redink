@@ -65,5 +65,11 @@ EXPOSE 12398
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:12398/api/health')" || exit 1
 
+RUN groupadd -g 10012 appgroup && \
+    useradd -u 10012 -g 10012 -m appuser && \
+    chown -R 10012:10012 /app
+ENV PATH="/app/.venv/bin:$PATH" HOME=/tmp
+USER 10012:10012
+
 # 启动命令
-CMD ["uv", "run", "python", "-m", "backend.app"]
+CMD ["python", "-m", "backend.app"]
