@@ -1,0 +1,13 @@
+# Reviewed production dependency security fixes, 2026-12-06.
+anyio==4.16.0
+certifi==2026.11.20
+flask==3.1.3
+idna==3.15
+pillow==13.0.0
+pip==26.3
+pyasn1==0.6.5
+python-dotenv==1.2.4
+requests==2.34.2
+setuptools==84.2.1
+urllib3==2.8.0
+werkzeug==3.1.9

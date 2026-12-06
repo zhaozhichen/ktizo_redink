@@ -33,13 +33,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # 安装 uv
-RUN pip install --no-cache-dir uv
+RUN pip install --no-cache-dir --upgrade pip==26.3 setuptools==84.2.1 \
+    && pip install --no-cache-dir uv==0.13.13
 
 # 复制 Python 项目配置
-COPY pyproject.toml uv.lock* ./
+COPY pyproject.toml uv.lock security-constraints.txt ./
 
 # 安装 Python 依赖
-RUN uv sync --no-dev
+RUN uv sync --frozen --no-dev
 
 # 复制后端代码
 COPY backend/ ./backend/

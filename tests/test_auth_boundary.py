@@ -10,7 +10,7 @@ spec = importlib.util.spec_from_file_location('gate', MODULE)
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
-IS_FLASK = ROOT.name in ('ktizo_poetry', 'ktizo_redink')
+IS_FLASK = (ROOT / 'auth_boundary.py').exists() or (ROOT / 'backend/auth_boundary.py').exists()
 
 class SecurityTests(unittest.IsolatedAsyncioTestCase):
     async def invoke(self, name, path, headers=None, method='GET', kind='http'):
