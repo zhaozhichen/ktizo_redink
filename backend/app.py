@@ -6,6 +6,7 @@ from flask import Flask, send_from_directory
 from flask_cors import CORS
 from dotenv import load_dotenv
 from backend.config import Config
+from backend.auth_boundary import install_flask_boundary
 from backend.routes import register_routes
 
 # 加载 .env 文件（如果存在）
@@ -67,6 +68,7 @@ def create_app():
         app = Flask(__name__)
 
     app.config.from_object(Config)
+    install_flask_boundary(app, "redink")
 
     CORS(app, resources={
         r"/api/*": {
